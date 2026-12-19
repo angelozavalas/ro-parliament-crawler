@@ -1,16 +1,16 @@
 """Modules required for navigation."""
 import logging
+import os
 from lxml import html
-from selenium.webdriver import Firefox
-from selenium.webdriver.firefox.options import Options
 
 
 class UrlBuilder:
     """Builds URLs for requests."""
 
-    BaseUrl = "http://www.cdep.ro"
-    YearUrlTemplate = "/pls/steno/steno2015.calendar?cam=2&an={year}&idl=1"
-    SessionUrlTemplate = "/pls/steno/steno2015.data?cam=2&dat={date}&idl=1"
+    BaseUrl = "https://www.cdep.ro"
+    StenoPrefix = "/ords/pls/steno/"
+    YearUrlTemplate = "/ords/pls/steno/steno2015.calendar?cam=2&an={year}&idl=1"
+    SessionUrlTemplate = "/ords/pls/steno/steno2015.data?cam=2&dat={date}&idl=1"
 
     def __init__(self):
         """Create a new instance of the class."""
@@ -29,6 +29,14 @@ class UrlBuilder:
         URL: str,
             The full URL.
         """
+        if path_and_query is None:
+            return None
+        if path_and_query.startswith("http"):
+            return path_and_query
+        if path_and_query.startswith("/pls/"):
+            path_and_query = "/ords" + path_and_query
+        if not path_and_query.startswith("/"):
+            path_and_query = UrlBuilder.StenoPrefix + path_and_query
         return UrlBuilder.BaseUrl + path_and_query
 
     def build_URL_for_year(self, year):
@@ -65,11 +73,12 @@ class UrlBuilder:
         return self.build_full_URL(path_and_query)
 
 
-class Browser:
-    """Load page markup from the URLs."""
+class SeleniumBrowser:
+    """Load page markup from the URLs (headless Firefox)."""
 
     def __init__(self):
         """Create a new instance of the class."""
+        from selenium.webdriver.firefox.options import Options
         self.__browser_options = Options()
         self.__browser_options.add_argument('-headless')
 
@@ -87,8 +96,15 @@ class Browser:
             The HTML of the page parsed into a tree structure.
         """
         logging.info("Navigating to {}.".format(url))
+        from selenium.webdriver import Firefox
         browser = Firefox(options=self.__browser_options)
         browser.get(url)
         page_source = browser.page_source
         browser.quit()
         return html.fromstring(page_source)
+
+
+if os.environ.get("CRAWLER_BACKEND", "requests") == "selenium":
+    Browser = SeleniumBrowser
+else:
+    from framework.core.navigation_requests import Browser  # noqa: E402,F401

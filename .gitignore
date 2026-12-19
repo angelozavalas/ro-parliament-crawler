@@ -130,3 +130,7 @@ dmypy.json
 
 # Emacs backup files
 *~
+
+# Crawled data stays out of git (shared separately); only small samples are committed
+data/*
+!data/sample/
