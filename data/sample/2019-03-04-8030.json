@@ -95,6 +95,10 @@
       "speaker": null,
       "contents": [
         {
+          "text": "Pentru început, îi dau cuvântul colegei noastre, doamnei deputat Cristina Iurişniţi, pentru a prezenta un mesaj cu ocazia Zilei Internaţionale a Femeii.",
+          "annotations": []
+        },
+        {
           "text": "Vă rog, doamnă deputat.",
           "annotations": []
         }
@@ -201,6 +205,10 @@
     {
       "speaker": null,
       "contents": [
+        {
+          "text": "Continuăm.",
+          "annotations": []
+        },
         {
           "text": "Doamnă prim-ministru,",
           "annotations": []
@@ -1957,6 +1965,10 @@
       "speaker": null,
       "contents": [
         {
+          "text": "Continuăm.",
+          "annotations": []
+        },
+        {
           "text": "La punctul 4 al ordinii de zi avem Proiectul de Hotărâre privind vacantarea...",
           "annotations": []
         },
@@ -2262,11 +2274,20 @@
     },
     {
       "speaker": null,
-      "contents": []
+      "contents": [
+        {
+          "text": "167 prezenţi, dintre care 146 pentru, 20 împotrivă, o abţinere. A fost adoptat.",
+          "annotations": []
+        }
+      ]
     },
     {
       "speaker": null,
       "contents": [
+        {
+          "text": "Continuăm, stimaţi colegi.",
+          "annotations": []
+        },
         {
           "text": "Potrivit Regulamentului, invit liderii să facă propuneri pentru Comisia de numărare. Se va vota cu bile.",
           "annotations": []
@@ -2549,6 +2570,10 @@
       "speaker": null,
       "contents": [
         {
+          "text": "194 de voturi pentru, o abţinere, un coleg nu şi-a exprimat votul. A fost adoptată comisia.",
+          "annotations": []
+        },
+        {
           "text": "Acum îl invit pe domnul secretar Zisopol să dea citire componenţei Camerei Deputaţilor. Urmează un vot cu bile.",
           "annotations": []
         },
@@ -2710,7 +2735,12 @@
     },
     {
       "speaker": null,
-      "contents": []
+      "contents": [
+        {
+          "text": "După pauză",
+          "annotations": []
+        }
+      ]
     },
     {
       "speaker": {
@@ -2814,10 +2844,6 @@
           "annotations": []
         }
       ]
-    },
-    {
-      "speaker": null,
-      "contents": []
     }
   ]
 }
