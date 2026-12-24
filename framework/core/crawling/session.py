@@ -258,12 +258,21 @@ class SessionContentParser:
         contents: dict
             The contents of the section.
         """
+        # content_elements collects all paragraphs and lists items in one section of
+        # the transcript (one block of the html page)
         content_elements = [
             e for e in section.iterdescendants() if e.tag in ['p', 'li']
-        ]
+        ] 
+
+        # a section with no paragraphs returns an empty dict, speaker stays None
+        if len(content_elements) == 0: 
+            return {'speaker': None, 'contents': []}
+
         speaker = self.__speaker_parser.parse(content_elements[0])
+        start_idx = 1 if speaker is not None else 0 # section starts from first parahgraph (0) if speaker is None
         contents = []
-        for c in content_elements[1:]:
+
+        for c in content_elements[start_idx:]:
             content = self.__parse_content(c)
             text = content['text']
 
