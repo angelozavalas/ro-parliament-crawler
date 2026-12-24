@@ -239,9 +239,15 @@ class SessionContentParser:
         contents: list of dict
             The contents of the session.
         """
-        return [
+
+        # a section with neither speaker nor text does not contain any useful information
+        # the block holding only the end-of-session 'timestamp' line , which is stored 
+        # separately in 'end', is dropped
+        parsed = [ 
             self.__parse_section(section, end_mark) for section in sections
         ]
+
+        return [s for s in parsed if s['speaker'] is not None or len(s['contents']) > 0]
 
     def __parse_section(self, section, end_mark):
         """Parse the contents of a transcript section.

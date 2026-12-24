@@ -36,5 +36,12 @@ class SectionParsingTest(unittest.TestCase):
         self.assertEqual(len(section['contents']), 2)
         self.assertTrue(section['contents'][0]['text'].startswith("În continuare"))
 
+    def test_end_mark_only_block_is_dropped(self):
+        # builds a block containing only the end line and checks that no section comes out of it
+        block = "<table><tr><td><p>" + END_MARK + "</p></td></tr></table>"
+        sections = SessionContentParser().parse_contents(
+            [html.fromstring(block)], END_MARK)
+        self.assertEqual(sections, [])
+
 if __name__ == "__main__":
     unittest.main()
