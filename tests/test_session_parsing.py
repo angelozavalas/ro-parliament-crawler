@@ -23,6 +23,10 @@ def parse(fragment):
     element = html.fromstring(fragment) # turn the text into an HTML elem (same kind the crawler gets from cdep.ro)
     return SessionContentParser().parse_contents([element], END_MARK)[0]
 
+def speaker_block(name):
+    # a block with a speaker line for the given name and one paragraph
+    return ('<table><tr><td><p><b><font color="#0000FF">' + name +
+            '</font></b>:</p><p>Text.</p></td></tr></table>')
 class SectionParsingTest(unittest.TestCase):
     def test_speaker_line_is_not_content(self):
         section = parse(WITH_SPEAKER)
@@ -42,6 +46,19 @@ class SectionParsingTest(unittest.TestCase):
         sections = SessionContentParser().parse_contents(
             [html.fromstring(block)], END_MARK)
         self.assertEqual(sections, [])
+
+class SpeakerSexTest(unittest.TestCase):
+
+    def test_domnul_is_male(self):
+        self.assertEqual(parse(speaker_block("Domnul Ion Popescu"))['speaker']['sex'], 'M')
+
+    def test_doamna_is_female(self):
+        self.assertEqual(parse(speaker_block("Doamna Ana Petrescu"))['speaker']['sex'], 'F')
+
+    def test_unknown_prefix_is_none(self):
+        self.assertIsNone(parse(speaker_block("Președintele"))['speaker']['sex'])
+        self.assertIsNone(parse(speaker_block("Ion Popescu"))['speaker']['sex'])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -71,9 +71,16 @@ class SpeakerInfoParser:
         Returns
         -------
         sex: str
-            The sex of the speaker; 'M' if male, 'F' if female.
+            'M' if the name starts with 'Domnul', 'F' if it starts with 'Doamna'/"Doamnă";
+            None when the prefix is missing or unrecognised.
         """
-        return 'M' if name_with_prefix.lower().startswith("domnul") else 'F'
+
+        prefix = name_with_prefix.strip().lower()
+        if prefix.startswith("domnul"):
+            return 'M'
+        if prefix.startswith("doamna") or prefix.startswith("doamnă"):
+            return 'F'
+        return None        
 
     def __parse_full_name(self, name_with_prefix):
         """Parse the full name of the speaker from the name with prefix.
