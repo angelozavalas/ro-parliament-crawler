@@ -6,7 +6,7 @@ from framework.core.navigation import UrlBuilder
 from framework.core.navigation import Browser
 from framework.core.crawling.utils import get_element_text
 from framework.core.crawling.speakerinfo import SpeakerInfoParser
-
+from framework.core.crawling.submitted import mark_submitted
 
 class SessionTranscriptCrawler:
     """Crawl session transcript."""
@@ -47,9 +47,16 @@ class SessionTranscriptCrawler:
             'end': self.__start_end_parser.parse_end_section(contents[-1])
         }
 
-        end_mark = transcript['end']['end_mark']
+        end_mark = transcript['end']['end_mark'] # end-of-session line, removed from the section's text
         transcript['sections'] = self.__contents_parser.parse_contents(
             contents[1:], end_mark)
+
+        # before returning the transcript, flag the sections submitted in writing (not
+        # delivered in the chamber); the list of segments found goes to the session-level
+        # 'submitted' key
+        transcript['submitted'] = mark_submitted(
+            transcript['sections'], transcript['start'].get("chairmen")
+        )
 
         return transcript
 
