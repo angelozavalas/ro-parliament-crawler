@@ -1,15 +1,20 @@
-"""Print the party and group rowns found in saved profile pages.
+"""Print the party and group rows found in saved profile pages.
 Usage: python check_affiliations.py FILE [FILE ...]
 """
 
 import sys
-from framework.core.crawling.affiliations import parse_affiliations
+from framework.core.crawling.affiliations import parse_affiliations, parse_person
 
 for path in sys.argv[1:]:
     with open(path, encoding="utf-8") as f:
-        rows = parse_affiliations(f.read())
+        html_text = f.read()
 
-    print(f"\n{path}: {len(rows)} rows")
+    rows = parse_affiliations(html_text)
+    person = parse_person(html_text)
+
+    print(f"\n{path}: {person['full_name']} (idv {person['idv']}), "
+          f"mandate {person['mandate_start']} to {person['mandate_end']}, {len(rows)} rows")
+
     print(f"  {'kind':5} {'id':>3}  {'from':10} {'from_mon':8}  {'to':10} {'to_mon':8}  name [role]")
     for r in rows:
         role = f" [{r['role']}]" if r["role"] else ""

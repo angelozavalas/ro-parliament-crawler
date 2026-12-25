@@ -1,5 +1,5 @@
 import unittest
-from framework.core.crawling.affiliations import month_iso, parse_period, parse_affiliations
+from framework.core.crawling.affiliations import month_iso, date_iso, parse_period, parse_affiliations, parse_person
 
 PONTA = """<html><body>
 <div class="mp-info-box2025"><h4>Formaţiunea politică:</h4>
@@ -12,6 +12,17 @@ PONTA = """<html><body>
 </table></p></div>
 <div class="mp-info-box2025"><h4>Comisii permanente</h4>
 <p><a href="/x?idc=11">Comisia juridică</a> - Preşedinte (Până În  Ian. 2017)</p></div>
+</body></html>"""
+
+IORDACHE = """<html><body>
+<a href="/x?idv=3320&leg=2016">Luări de cuvânt în plen</a>
+<h1 class="mp-profile-name2025">Florin IORDACHE
+</h1>
+<ul>
+<li>ales deputat în circumscriptia electorala nr.30 <a href="/x">OLT</a></li>
+<li>data validării: 21 decembrie  2016 - <a href="/x">HCD nr.122/2016</a></li>
+<li>data încetării mandatului: 23 noiembrie  2020 - demisie - <a href="/x">HCD nr.68/2020</a></li>
+</ul>
 </body></html>"""
 
 class TestParsePeriod(unittest.TestCase):
@@ -57,6 +68,7 @@ class TestParsePeriod(unittest.TestCase):
 
 
 class TestParseAffiliations(unittest.TestCase):
+
     def setUp(self):
         self.rows = parse_affiliations(PONTA)
 
@@ -71,14 +83,43 @@ class TestParseAffiliations(unittest.TestCase):
         self.assertEqual(party["to_month"], "2017-09")
 
     def test_unaffiliated_row(self):
-        row = self.rows[2] # self.rows[2] = "Deputaţi neafiliaţi"
+        row = self.rows[2] # third row ("Deputaţi neafiliaţi")
         self.assertEqual(row["org_id"], "0")
         self.assertEqual(row["from_month"], "2017-09")
         self.assertEqual(row["to_month"], "2019-05")
 
     def test_role(self):
-        self.assertEqual(self.rows[3]["role"], "Lider") # role
-        self.assertEqual(self.rows[1]["role"], None)
-    
+        self.assertEqual(self.rows[3]["role"], "Lider") # PRO România group row
+        self.assertEqual(self.rows[1]["role"], None) # PSD group row, no role cell
+
+class TestParsePerson(unittest.TestCase):
+
+    def test_iordache(self):
+        # sample cut down from Iordache's real 2016 profile
+        p = parse_person(IORDACHE)
+        self.assertEqual(p["idv"], "3320") # same idv found by hand on his 2012 and 2020 pages
+        self.assertEqual(p["full_name"], "Florin IORDACHE")
+        self.assertEqual(p["mandate_start"], "2016-12-21")
+        self.assertEqual(p["mandate_end"], "2020-11-23")
+
+        # the raw text keeps the reason and the decision nr as evidence
+        self.assertEqual(p["mandate_end_raw"], "23 noiembrie  2020 - demisie - HCD nr.68/2020")
+
+    def test_no_end_line(self):
+        # expected for an MP who served until the end of the legislature
+        # here, there's no "data încetării" line, so the end stays empty
+        p = parse_person(IORDACHE.replace("data încetării", "altceva"))
+        self.assertEqual(p["mandate_end_raw"], None)
+        self.assertEqual(p["mandate_end"], None)
+
+    def test_no_idv_link(self):
+        # a page without any idv= link gives None instead of an error
+        p = parse_person(IORDACHE.replace("idv=3320", "x=1"))
+        self.assertEqual(p["idv"], None)
+
+    def test_one_digit_day(self):
+        # a single-digit day is padded: 1 -> 01
+        self.assertEqual(date_iso("1 mai 2019"), "2019-05-01")
+
 if __name__ == "__main__":
     unittest.main()
