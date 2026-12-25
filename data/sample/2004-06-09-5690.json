@@ -219,7 +219,8 @@
           "text": "Tot o problemă prealabilă. Daţi-mi voie să vi-l prezint pe domnul ministru Şerban, noul ministru pentru Relaţia cu Parlamentul, care va fi colaboratorul nostru în această sesiune şi în următoarea sesiune.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -468,7 +469,8 @@
           "text": "Am parcurs textele raportului de mediere. Vom supune, la sfârşitul acestei şedinţe, raportul votului dumneavoastră final.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -665,7 +667,8 @@
           "text": "Am parcurs, stimaţi colegi, textele acestui raport de mediere. Îl vom supune votului final în cursul acestei zile.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -708,7 +711,8 @@
           "text": "Vă rog.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -739,7 +743,8 @@
           "text": "Vă mulţumesc.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -754,7 +759,8 @@
           "text": "Domnule Márton Árpad, vă rog să propuneţi timpii de dezbatere.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -769,7 +775,8 @@
           "text": "Propun 10 minute.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -784,7 +791,8 @@
           "text": "Şi pe texte?",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -799,7 +807,8 @@
           "text": "Pe texte 3 minute.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -830,7 +839,8 @@
           "text": "V-aş ruga, stimaţi colegi, să urmăriţi în paralel...",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -845,7 +855,8 @@
           "text": "Procedură!",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -860,7 +871,8 @@
           "text": "Domnul Márton are o problemă de procedură, alta decât raportul.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -887,7 +899,8 @@
           "text": "Vă mulţumesc.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -910,7 +923,8 @@
           "text": "Şi eu am reţinut, data trecută, că toţi membrii Comisiei de cultură insistau să dezbatem acest proiect.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -929,7 +943,8 @@
           "text": "Ce părere aveţi de \"Curtea Supremă de Justiţie\", care se regăseşte în acest text? Este o astfel de instituţie, conform noii Constituţii?",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": {
@@ -1012,7 +1027,8 @@
           "text": "Art.IV, votat textul din ordonanţă.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1033,7 +1049,8 @@
           "text": "Vă rog să vă aşezaţi în sală pe locurile dumneavoastră.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1058,7 +1075,8 @@
           "text": "Mulţumesc. Adoptat.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1083,7 +1101,8 @@
           "text": "Adoptat.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1108,7 +1127,8 @@
           "text": "Abţineri? Nu sunt.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1137,7 +1157,8 @@
           "text": "Adoptat raportul.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1162,7 +1183,8 @@
           "text": "Adoptat proiectul de Lege pentru modificarea Legii nr. 128.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1183,7 +1205,8 @@
           "text": "Nici o abţinere, nici un vot contra.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1208,7 +1231,8 @@
           "text": "Abţineri? Nu sunt.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1233,7 +1257,8 @@
           "text": "Adoptat şi acest proiect.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1246,7 +1271,8 @@
           "text": "V-aş ruga, preşedinţii de comisii, să insistaţi asupra rapoartelor pe care le aveţi de analizat, pentru că multe din ele privesc priorităţi legislative legate de procesul de integrare.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     },
     {
       "speaker": null,
@@ -1299,7 +1325,9 @@
           "text": "Cu aceasta declar închisă şedinţa de astăzi.",
           "annotations": []
         }
-      ]
+      ],
+      "submitted": false
     }
-  ]
+  ],
+  "submitted": []
 }
