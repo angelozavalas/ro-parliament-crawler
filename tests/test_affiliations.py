@@ -25,6 +25,15 @@ IORDACHE = """<html><body>
 </ul>
 </body></html>"""
 
+CIUHODARU = """<html><body>
+<div class="mp-info-box2025"><h4>Grupul parlamentar:</h4>
+<p><table border=0 width="100%">
+<tr valign="top"><td rowspan=2><a href="/x?idg=4&leg=2012">Grupul parlamentar Democrat Popular</a><li><i>fost Grupul parlamentar al Partidului Poporului - Dan Diaconescu (până în  mar. 2015)</i></td><td nowrap>&nbsp;- membru până în  apr. 2015</td><td><img src="/img/spacer.gif"></td><td>Vicelider</td><td colspan=2 nowrap>&nbsp;- din  feb. 2013<br>&nbsp;- până în  sep. 2014</td>
+</tr>
+<tr valign="top"><td><img src="/img/spacer.gif"></td><td>Vicelider</td><td colspan=2 nowrap>&nbsp;- din  feb. 2015<br>&nbsp;- până în  apr. 2015</td>
+</tr></table></p></div>
+</body></html>"""
+
 class TestParsePeriod(unittest.TestCase):
 
     def test_until_only(self):
@@ -120,6 +129,26 @@ class TestParsePerson(unittest.TestCase):
     def test_one_digit_day(self):
         # a single-digit day is padded: 1 -> 01
         self.assertEqual(date_iso("1 mai 2019"), "2019-05-01")
+
+
+class TestDatesInNextCell(unittest.TestCase):
+
+    def setUp(self):
+        self.rows = parse_affiliations(CIUHODARU)
+
+    def test_one_row(self):
+        # the second <tr> (rowspan) has no link, so it is not a separate affiliation
+        self.assertEqual(len(self.rows), 1)
+
+    def test_membership_date_from_next_cell(self):
+        # the end of membership is found in the next cell
+        self.assertEqual(self.rows[0]["to_raw"], "apr. 2015")
+        self.assertEqual(self.rows[0]["to_month"], "2015-04")
+
+    def test_role_dates_not_taken_as_membership(self):
+        # "din feb. 2013" is when CIUHODARU became vice-leader, not when he joined the group
+        self.assertEqual(self.rows[0]["from_raw"], None)
+        self.assertTrue(self.rows[0]["role"].startswith("Vicelider"))
 
 if __name__ == "__main__":
     unittest.main()

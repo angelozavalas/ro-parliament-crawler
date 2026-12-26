@@ -131,8 +131,17 @@ def parse_affiliations(html_text):
             cell = link.getparent() # <td>, parent of <a>, holds the link
             found_id = ORG_ID.search(link.get("href")) # find the idp/idg nr in the link's href
 
-            # search 'role' info among the cells after the link's cell in the same row
-            role = " ".join(td.text_content().strip() for td in cell.itersiblings()).strip()
+            # membership dates usually follow the link; on some 2012 rows they are in the next cell
+            period_text = link.tail or ""
+            other_cells = list(cell.itersiblings()) 
+            
+            # check cells on the same level, one at time, only when containing "membru"
+            if other_cells and "membru" in other_cells[0].text_content():
+                period_text += " " + other_cells[0].text_content()
+                other_cells = other_cells[1:]
+            
+            # the remaining cells hold the role, with its own dates if any (kept raw, not parsed)
+            role = " ".join(td.text_content().strip() for td in other_cells).strip()
             
             row = {
                 "kind": kind,
@@ -141,7 +150,7 @@ def parse_affiliations(html_text):
                 "role": role or None
             }
 
-            row.update(parse_period(link.tail)) # link.tail -> period text after </a>, up to the next tag
+            row.update(parse_period(period_text)) # link.tail -> period text after </a>, up to the next tag
             rows.append(row)
 
     return rows
