@@ -5,7 +5,7 @@ This fork of [romanian-parlamint/crawlers](https://github.com/romanian-parlamint
 Changes from the original:
 
 - Pages are loaded with plain HTTP requests (`framework/core/navigation_requests.py`), so Firefox and Selenium are not needed. To go back to Firefox, set `CRAWLER_BACKEND=selenium`.
-- `requirements-min.txt` lists only the three packages the crawler needs.
+- `requirements-min.txt` lists only the four packages the crawler needs.
 - The scripts work in Git Bash on Windows as well as on Linux and macOS.
 - `smoke_test.sh` crawls one session to check that everything works.
 - cdep.ro moved its pages under `/ords/pls/` and now only answers over `https`; the URLs in `framework/core/navigation.py` were updated (December 2026).
@@ -17,7 +17,7 @@ Changes from the original:
 Windows users run every command in **Git Bash**. Linux and macOS users use their usual terminal, with `python3` instead of `py`.
 
 ```bash
-git clone -c core.autocrlf=false https://github.com/angelozavalas/ro--parliament-crawler.git
+git clone -c core.autocrlf=false https://github.com/angelozavalas/ro-parliament-crawler.git
 cd ro-parliament-crawler
 git remote add upstream https://github.com/romanian-parlamint/crawlers.git
 
@@ -55,17 +55,23 @@ To share a full crawl, zip it (`data/sessions-2016-2020.zip`) and attach it to a
 
 ## Working together
 
-1. Update your copy: `git switch main && git pull`.
-2. Make a branch for each change: `git switch -c <short-name>`.
+1. Update your copy: `git checkout main && git pull`.
+2. Make a branch for each change: `git checkout -b <short-name>`.
 3. Commit, then `git push -u origin <short-name>`.
 4. Open a pull request on GitHub. **Set the base repository to our fork**, not `romanian-parlamint/crawlers` (GitHub picks the original by default).
 5. Another team member reviews it, then it is merged into `main`.
+
+Git 2.23 and later also offer `git switch main` and `git switch -c <short-name>`, which do the same thing. Older versions only have `git checkout`.
 
 ## Getting updates from the original repository
 
 ```bash
 git fetch upstream
-git switch main
+git checkout main
 git merge upstream/main
 git push
 ```
+
+## Decisions
+
+- The corpus starts with the first sitting of the 1996–2000 legislature, on 22 Nov. 1996 (cdep.ro, session ids=681: https://www.cdep.ro/ords/pls/steno/steno2015.sumar?ids=681&idl=1). Affiliations are crawled from leg=1996 onwards.
