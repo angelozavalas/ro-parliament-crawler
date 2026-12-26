@@ -71,3 +71,7 @@ git checkout main
 git merge upstream/main
 git push
 ```
+
+## Decisions
+
+- The corpus starts with the first sitting of the 1996–2000 legislature, on 22 Nov. 1996 (cdep.ro, session ids=681: https://www.cdep.ro/ords/pls/steno/steno2015.sumar?ids=681&idl=1). Affiliations are crawled from leg=1996 onwards.

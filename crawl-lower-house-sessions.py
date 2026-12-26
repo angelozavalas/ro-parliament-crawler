@@ -151,7 +151,7 @@ def parse_arguments():
                        help="List of years for which to crawl transcripts.",
                        dest='years',
                        type=int,
-                       choices=range(2000,
+                       choices=range(1996,
                                      datetime.date.today().year + 1),
                        nargs='+')
     parser.add_argument('--force',
