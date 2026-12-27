@@ -19,7 +19,7 @@ PAUSE_SECONDS = 1 # never lower this
 
 COLUMNS = ["idv", "idm", "leg", "full_name",
            "mandate_start_raw", "mandate_start", "mandate_end_raw", "mandate_end",
-           "kind", "org_id", "name", "role",
+           "kind", "org_id", "name", "role", "former_name_raw",
            "from_raw", "to_raw", "from_month", "to_month", "profile_url"]
 
 def get_page(url, path):

@@ -30,7 +30,7 @@ TO = re.compile(r"până\s+în\s+(\S+\s+\d{4})", re.IGNORECASE) # "până în" +
 MONTH_YEAR = re.compile(r"^(\w+)\.?\s+(\d{4})$") # word, optional dot, spaces, year
 
 # mandate dates are full dates: day, month written out, year ('21 decembrie  2016')
-FULL_DATE = re.compile(r"(\d{1,2})\s+(\w+)\s+(\d{4})") # day (1-2 digits), spaces, month (word), spaces, year (4 digits)
+FULL_DATE = re.compile(r"(\d{1,2})\s+(\w+)\.?\s+(\d{4})") # day (1-2 digits), spaces, month (word), spaces, year (4 digits)
 
 def month_iso(raw):
     """'sep. 2017' -> '2017-09'. None if the text is not a known month and year."""
@@ -147,7 +147,9 @@ def parse_affiliations(html_text):
                 "kind": kind,
                 "name": link.text_content().strip(),
                 "org_id": found_id.group(1) if found_id else None,
-                "role": role or None
+                "role": role or None,
+                # a note on the group's former name, e.g. "fost Grupul parlamentar al... (până în  mar. 2015)"
+                "former_name_raw": "; ".join(li.text_content().strip() for li in cell.iter("li")) or None
             }
 
             row.update(parse_period(period_text)) # link.tail -> period text after </a>, up to the next tag

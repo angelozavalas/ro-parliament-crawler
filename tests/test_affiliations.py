@@ -101,6 +101,11 @@ class TestParseAffiliations(unittest.TestCase):
         self.assertEqual(self.rows[3]["role"], "Lider") # PRO România group row
         self.assertEqual(self.rows[1]["role"], None) # PSD group row, no role cell
 
+    def test_no_former_name(self):
+        # checks that a group without a note on a former name gets None (Ponta's page has no such notes)
+        self.assertEqual([r["former_name_raw"] for r in self.rows], [None, None, None, None])
+    
+
 class TestParsePerson(unittest.TestCase):
 
     def test_iordache(self):
@@ -130,6 +135,11 @@ class TestParsePerson(unittest.TestCase):
         # a single-digit day is padded: 1 -> 01
         self.assertEqual(date_iso("1 mai 2019"), "2019-05-01")
 
+    def test_abbreviated_month_with_dot(self):
+        # group pages write dates as 6 apr. 1998'
+        self.assertEqual(date_iso("6 apr. 1998"), "1998-04-06")
+        self.assertEqual(date_iso("17 oct. 2000"), "2000-10-17")
+
 
 class TestDatesInNextCell(unittest.TestCase):
 
@@ -146,9 +156,14 @@ class TestDatesInNextCell(unittest.TestCase):
         self.assertEqual(self.rows[0]["to_month"], "2015-04")
 
     def test_role_dates_not_taken_as_membership(self):
-        # "din feb. 2013" is when CIUHODARU became vice-leader, not when he joined the group
+        # "din feb. 2013" is when Ciuhodaru became vice-leader, not when he joined the group
         self.assertEqual(self.rows[0]["from_raw"], None)
         self.assertTrue(self.rows[0]["role"].startswith("Vicelider"))
+
+    def test_former_name_kept(self):
+        # checks that a renamed group's note with its former name is kept as raw text (formerly the PP-DD group)
+        self.assertEqual(self.rows[0]["former_name_raw"], 
+                         "fost Grupul parlamentar al Partidului Poporului - Dan Diaconescu (până în  mar. 2015)")
 
 if __name__ == "__main__":
     unittest.main()
