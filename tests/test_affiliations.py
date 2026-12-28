@@ -34,6 +34,13 @@ CIUHODARU = """<html><body>
 </tr></table></p></div>
 </body></html>"""
 
+SONEA = """<html><body>
+<div class="mp-info-box2025"><h4>Grupul parlamentar:</h4>
+<p><table border=0 width="100%">
+<tr valign="top"><td><a href="/x?idg=0&leg=1996">Deputat neafiliat</a></td><td nowrap>&nbsp;- din  apr. 1998 - până în  oct. 2000<br></td></tr>
+</table></p></div>
+</body></html>"""
+
 class TestParsePeriod(unittest.TestCase):
 
     def test_until_only(self):
@@ -164,6 +171,21 @@ class TestDatesInNextCell(unittest.TestCase):
         # checks that a renamed group's note with its former name is kept as raw text (formerly the PP-DD group)
         self.assertEqual(self.rows[0]["former_name_raw"], 
                          "fost Grupul parlamentar al Partidului Poporului - Dan Diaconescu (până în  mar. 2015)")
+
+
+class TestDatesInNextCellWithoutMembru(unittest.TestCase):
+
+    def setUp(self):
+        self.row = parse_affiliations(SONEA)[0]
+
+    def test_dates_read_as_membership(self):
+        # checks that dates right after the link's cell are membership dates, even without "membru"
+        self.assertEqual(self.row["from_month"], "1998-04")
+        self.assertEqual(self.row["to_month"], "2000-10")
+
+    def test_dates_not_in_role(self):
+        # dates must not end up in the role column
+        self.assertEqual(self.row["role"], None)
 
 if __name__ == "__main__":
     unittest.main()
