@@ -8,6 +8,11 @@ import sys
 def check_periods(rows):
     # one MP's rows of one kind (party or parliamentary group), in page order; returns the problems found, if any
     problems = []
+
+    # rows are not always in chronological order on the page (e.g Sonea 1996), so sort them by start month,
+    # a period with no start month sorts first, as the first period of a mandate should
+    rows = sorted(rows, key=lambda r: r["from_month"])
+
     first, last = rows[0], rows[-1]
 
     # the first period has a 'from' month, so it starts later than the mandate

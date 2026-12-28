@@ -27,9 +27,17 @@ class TestCheckPeriods(unittest.TestCase):
         self.assertEqual(check_periods(rows), [])
 
     def test_undated_middle_row(self):
-        # Sonea -> the unaffiliated row has no dates and is listed last
+        # checks that a period with no dates is flagged wherever it appears on the page
+        # after sorting it comes second, with no start and no end
         rows = [period("PUNR", to_month="1998-04"),
                 period("PRM", from_month="2000-10"),
                 period("unaffiliated")]
-        problems = check_periods(rows)
-        self.assertEqual(len(problems), 3)
+        self.assertEqual(len(check_periods(rows)), 2)
+
+    def test_rows_out_of_order(self):
+        # checks that periods listed out of time order on the page are sorted first
+        # Sonea 1996 lists the unaffiliated period last, although it falls between PUNR and PRM
+        rows = [period("PUNR", to_month="1998-04"),
+                period("PRM", from_month="2000-10"), 
+                period("unaffiliated", "1998-04", "2000-10")]
+        self.assertEqual(check_periods(rows), [])
