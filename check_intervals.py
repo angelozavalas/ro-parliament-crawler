@@ -8,18 +8,31 @@ import sys
 def check_periods(rows):
     # one MP's rows of one kind (party or parliamentary group), in page order; returns the problems found, if any
     problems = []
+
+    # rows are not always in chronological order on the page (e.g Sonea 1996), so sort them by start month,
+    # a period with no start month sorts first, as the first period of a mandate should
+    rows = sorted(rows, key=lambda r: r["from_month"])
+
     first, last = rows[0], rows[-1]
 
     # the first period has a 'from' month, so it starts later than the mandate
     if first["from_month"]:
         problems.append(f"first period starts in {first['from_month']}, not with the mandate")
 
-    for before, after in zip(rows, rows[1:]):
-        # a period's 'to' month is not the next period's 'from' month (there is a gap or an overlap)
-        if before["to_month"] != after["from_month"]:
-            problems.append(f"'{before['name']}' ends {before['to_month'] or '?'}, "
-                            f"but '{after['name']}' starts {after['from_month'] or '?'}")
+    for i, row in enumerate(rows):
+        # every period except the first one should say when it started
+        if i > 0 and not row["from_month"]:
+            problems.append(f"'{row['name']}' has no start date, but it is not the first period")
+        # every period except the last one should say when it ended
+        if i < len(rows) - 1 and not row["to_month"]:
+            problems.append(f"'{row['name']}' has no end date, but it is not the last period")
 
+    for before, after in zip(rows, rows[1:]):
+        # both 'from' and 'to' dates appear but there's a gap or an overlap or rows out of order
+        if before["to_month"] and after["from_month"] and before["to_month"] != after["from_month"]:
+            problems.append(f"'{before['name']}' ends {before['to_month']}, "
+                            f"but '{after['name']}' starts {after["from_month"]}")
+    
     mandate_end_month = last["mandate_end"][:7] # the first 7 chars in last["mandate_end"] = YYYY-MM
     
     # the last period ends before the mandate does (a 'to' month that is not the mandate's end month)
@@ -49,7 +62,7 @@ def main(path):
         for p in problems:
             print(f"{rows[0]['full_name']} idm {idm}, leg {leg}, {kind}: {p}")
 
-    print(f"\n{len(periods)} lists checked, {total} problems")
+    print(f"\n{len(periods)} lists checked, {total} problem(s)")
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:

@@ -30,7 +30,7 @@ TO = re.compile(r"până\s+în\s+(\S+\s+\d{4})", re.IGNORECASE) # "până în" +
 MONTH_YEAR = re.compile(r"^(\w+)\.?\s+(\d{4})$") # word, optional dot, spaces, year
 
 # mandate dates are full dates: day, month written out, year ('21 decembrie  2016')
-FULL_DATE = re.compile(r"(\d{1,2})\s+(\w+)\s+(\d{4})") # day (1-2 digits), spaces, month (word), spaces, year (4 digits)
+FULL_DATE = re.compile(r"(\d{1,2})\s+(\w+)\.?\s+(\d{4})") # day (1-2 digits), spaces, month (word), spaces, year (4 digits)
 
 def month_iso(raw):
     """'sep. 2017' -> '2017-09'. None if the text is not a known month and year."""
@@ -55,6 +55,10 @@ def date_iso(raw):
     if month is None:
         return None
     return f"{m.group(3)}-{month:02d}-{int(m.group(1)):02d}"
+
+def has_period(text):
+    """True if the text has a 'din ...' or 'până în ...' date."""
+    return bool(FROM.search(text or "") or TO.search(text or ""))
 
 def after_label(text):
     """'data validării: 21 decembrie  2016 - ...' -> '21 decembrie  2016 - ...'"""
@@ -134,9 +138,9 @@ def parse_affiliations(html_text):
             # membership dates usually follow the link; on some 2012 rows they are in the next cell
             period_text = link.tail or ""
             other_cells = list(cell.itersiblings()) 
-            
-            # check cells on the same level, one at time, only when containing "membru"
-            if other_cells and "membru" in other_cells[0].text_content():
+
+            # check cell right after the link's cell, if it has a "din"/"până în", it holds the membership dates
+            if other_cells and has_period(other_cells[0].text_content()):
                 period_text += " " + other_cells[0].text_content()
                 other_cells = other_cells[1:]
             
@@ -147,7 +151,9 @@ def parse_affiliations(html_text):
                 "kind": kind,
                 "name": link.text_content().strip(),
                 "org_id": found_id.group(1) if found_id else None,
-                "role": role or None
+                "role": role or None,
+                # a note on the group's former name, e.g. "fost Grupul parlamentar al... (până în  mar. 2015)"
+                "former_name_raw": "; ".join(li.text_content().strip() for li in cell.iter("li")) or None
             }
 
             row.update(parse_period(period_text)) # link.tail -> period text after </a>, up to the next tag
