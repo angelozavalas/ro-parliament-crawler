@@ -42,6 +42,13 @@ PUNR_PARTY_PAGE = """<html><body>
 </tbody></table>
 </body></html>"""
 
+UNPR_PARTY_PAGE = """<html><body>
+<div class="boxTitle"><h1>Au mai fost deputati UNPR</h1></div>
+<table><thead><tr><th></th><th>Nume si prenume</th><th>Circumscriptia<br>electorala</th><th>Membru din</th><th>Membru până</th></tr></thead><tbody>
+<tr><td>7.</td><td><a href="/x?idm=73&leg=2012">Ciuhodaru Tudor</a></td><td><a href="/x?cir=38">VASLUI</a></td><td>29 apr. 2015</td><td>9 mar. 2016</td></tr>
+</tbody></table>
+</body></html>"""
+
 # the former independent's dates are made up for the test; the other rows are real
 INDEPENDENTS = """<html><body>
 <table><thead><tr><th></th><th>Nume si prenume</th><th>Circumscriptia<br>electorala</th><th>Grup</th><th>Independent din</th></tr></thead><tbody>
@@ -80,6 +87,10 @@ class TestGroupPages(unittest.TestCase):
     def test_no_founding_date_for_groups_from_the_start(self):
         self.assertEqual(parse_members_page(PUNR_GROUP_PAGE)["founded"], None)
 
+    def test_start_column_is_recorded(self):
+        # check that the parser records whether the table has a start column:
+        # PRM's current members have one
+
 class TestFoundingDate(unittest.TestCase):
 
     def test_founding_date(self):
@@ -101,6 +112,11 @@ class TestPartyPages(unittest.TestCase):
         sonea = self.members[1]
         self.assertEqual((sonea["listed"], sonea["to_date"]), ("former", "1998-04-06"))
 
+    def test_former_party_members_both_ends(self):
+        # check that a party's former members table can give both the join and leave date (UNPR, 2012)
+        ciuhodaru = parse_members_page(UNPR_PARTY_PAGE)["members"][0]
+        self.assertEqual((ciuhodaru["listed"], ciuhodaru["from_date"], ciuhodaru["to_date"]),
+                         ("former", "2015-04-29", "2016-03-09"))
 
 class TestIndependentsPage(unittest.TestCase):
 
