@@ -89,6 +89,7 @@ def parse_members_page(html_text):
                 "listed": section,
                 "from_raw": from_raw, "from_date": from_date,
                 "to_raw": to_raw, "to_date": to_date,
+                "start_column": start_col is not None, # the table has a start column ("Membru din"), even if this cell is empty
             })
 
     return {"founded": founded_date(page), "members": members}

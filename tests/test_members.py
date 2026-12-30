@@ -89,7 +89,9 @@ class TestGroupPages(unittest.TestCase):
 
     def test_start_column_is_recorded(self):
         # check that the parser records whether the table has a start column:
-        # PRM's current members have one
+        # PRM's current members have one, PUNR's former members do not
+        self.assertTrue(self.prm[0]["start_column"]) # self.prm[0] -> Furo
+        self.assertFalse(self.punr[2]["start_column"]) # self.punr[2] -> Sonea
 
 class TestFoundingDate(unittest.TestCase):
 

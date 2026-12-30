@@ -69,8 +69,9 @@ def add_dates(rows, members, founded, url):
         if m["from_date"]:
             # page date: start date for the period of an MP extracted from a member list of a group or a party page
             place_date(rows, m["from_date"], "from", "member list", url, problems)
-        elif founded and m["listed"] == "current":
+        elif founded and m["start_column"]:
             # group founding date: an empty start in a group created during the legislature
+            # in a table that has a start column, means MP is a member since the group was founded
             place_date(rows, founded, "from", "founding date", url, problems)
 
         if m["to_date"]:
