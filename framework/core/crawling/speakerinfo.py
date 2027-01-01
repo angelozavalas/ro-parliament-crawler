@@ -29,10 +29,11 @@ class SpeakerInfoParser:
             return None
 
         name_with_prefix = name_element.text_content()
+        speaker_text = element.text_content().strip()
 
         speaker = {
-            'text': element.text_content().strip(),
-            'full_name': self.__parse_full_name(name_with_prefix),
+            'text': speaker_text,
+            'full_name': self.__parse_full_name(speaker_text),
             'profile_url': self.__parse_profile_url(element),
             'sex': self.__parse_speaker_sex(name_with_prefix),
             'annotation': self.__parse_annotation(element)
@@ -82,24 +83,32 @@ class SpeakerInfoParser:
             return 'F'
         return None        
 
-    def __parse_full_name(self, name_with_prefix):
-        """Parse the full name of the speaker from the name with prefix.
+    def __parse_full_name(self, speaker_text):
+        """Parse the full name of the speaker from the whole speaker line.
+
+        The name is what comes after "Domnul"/"Doamna" (or the mistyped "Domnule")
+        and before a note in brackets or the colon: 
+
+        'Domnul Ştefan Cazimir (din sală):' -> 'Ştefan Cazimir'.
+
+        It is taken from the whole line, not from the <font> element alone: on some
+        pages the <font> ends inside the note, 'Domnul Ştefan Cazimir (', which
+        left a stray '(' in the name (1996-05-21, sections 111 and 306)
 
         Parameters
         ----------
-        name_with_prefix: str, required
-            The name and prefix of the speaker.
+        speaker_text: str, required
+            The whole speaker line, e.g. 'Domnul Ştefan Cazimir (din sală):'.
 
         Returns
         -------
         full_name: str
             The full name of the speaker.
         """
-        # TODO: Sometimes the name with prefix is mistyped as 'domnule first name last name',
-        #       which is not handled by the regex below.
-        full_name = re.sub(r'domnul|doamna|(\(.+\)*)?:', '', name_with_prefix,
-                           0, re.MULTILINE | re.IGNORECASE)
-        return full_name.strip()
+        
+        name = re.sub(r'^\s*(domnule?|doamna)\b', '', speaker_text, flags=re.IGNORECASE) # remove the title at the start (Domnul, Domnule or Doamna)
+        name = re.split(r'[(:]', name, maxsplit=1)[0] # the name ends at the first "(" or ":"
+        return name.strip()
 
     def __parse_profile_url(self, element):
         """Parse the profile URL of the speaker if present.
