@@ -36,7 +36,7 @@ class SpeakerInfoParser:
             'full_name': self.__parse_full_name(speaker_text),
             'profile_url': self.__parse_profile_url(element),
             'sex': self.__parse_speaker_sex(name_with_prefix),
-            'annotation': self.__parse_annotation(element)
+            'annotation': self.__parse_annotation(speaker_text)
         }
 
         return speaker
@@ -135,25 +135,30 @@ class SpeakerInfoParser:
 
         return profile_url
 
-    def __parse_annotation(self, element):
-        """Parse the annotation from speaker info element if present.
+    def __parse_annotation(self, speaker_text):
+        """Parse the annotation from the whole speaker line, if present.
+
+        The annotation is the text between the first '(' and ')', without the brackets:
+        'Domnul Vida Iuliu (din sală):' -> 'din sală'
+
+        It is taken from the whole speaker line, not from the <i> element as initially done.
+        On some pages the <i> holds only part of it (' (' on 1996-05-21, section 306) or the
+        line has no <i> at all (section 254).
 
         Parameters
         ----------
-        element: etree.Element, required
-             The element containing speaker information.
+        speaker_text: str, required
+            The whole speaker line, e.g. 'Domnul Vida Iuliu (din sală):'
 
         Returns
         -------
         annotation: str
             The annotation beside the speaker name if present; otherwise None.
         """
-        annotation = None
-        comments = [i for i in element.iterdescendants(tag='i')]
-        if len(comments) > 0:
-            annotation = comments[0].text_content()
-        return annotation
 
+        m = re.search(r"\(([^)]*)\)", speaker_text) # the text between the first '(' and ')'
+        return m.group(1).strip() if m else None
+    
 
 class SpeakerProfileCrawler:
     """Crawl speaker profile page."""
